@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corinthians Shop - Loja Oficial</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦅</text></svg>">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">🦅 CORINTHIANS SHOP</div>
+            <nav class="navbar">
+                <button class="nav-btn" onclick="showSection('home')">🏠 Home</button>
+                <button class="nav-btn" onclick="showSection('products')">🛍️ Produtos</button>
+                <button class="nav-btn" onclick="showSection('add-product')">➕ Cadastro</button>
+                <button class="nav-btn" onclick="openLoginModal()">🔐 Login</button>
+            </nav>
+        </div>
+    </header>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+            <h2 style="margin-bottom:30px; text-align:center;">ACESSO FIEL</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group"><label>E-mail:</label><input type="email" id="email" required></div>
+                <div class="form-group"><label>Senha:</label><input type="password" id="password" required></div>
+                <button type="submit" class="btn-buy">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1 class="hero-title">BEM-VINDO À FIEL STORE</h1>
+                <p style="font-size:1.3rem; color:rgba(255,255,255,0.7); margin-bottom:40px;">Produtos oficiais para o verdadeiro bando de loucos.</p>
+                <button class="nav-btn" style="padding:15px 40px; font-size:1.2rem;" onclick="showSection('products')">Ver Coleção</button>
+            </div>
+        </section>
+
+        <section id="products" class="section">
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProducts('all', this)">Todos</button>
+                <button class="filter-btn" onclick="filterProducts('Uniformes', this)">Uniformes</button>
+                <button class="filter-btn" onclick="filterProducts('Treino', this)">Treino</button>
+                <button class="filter-btn" onclick="filterProducts('Acessórios', this)">Acessórios</button>
+                <button class="filter-btn" onclick="filterProducts('Casa', this)">Casa</button>
+                <button class="filter-btn" onclick="filterProducts('Retrô', this)">Retrô</button>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <section id="add-product" class="section">
+            <form style="max-width:600px; margin:0 auto; background:rgba(255,255,255,0.03); padding:40px; border:2px solid #fff; border-radius:15px;" onsubmit="handleAddProduct(event)">
+                <h2 style="margin-bottom:30px; text-align:center;">CADASTRAR PRODUTO</h2>
+                <div class="form-group"><label>Nome:</label><input type="text" id="pName" required></div>
+                <div class="form-group"><label>Preço:</label><input type="number" id="pPrice" step="0.01" required></div>
+                <div class="form-group"><label>Categoria:</label>
+                    <select id="pCat" required>
+                        <option value="Uniformes">Uniformes</option>
+                        <option value="Treino">Treino</option>
+                        <option value="Acessórios">Acessórios</option>
+                        <option value="Casa">Casa</option>
+                        <option value="Retrô">Retrô</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>URL da Imagem:</label><input type="text" id="pImage" placeholder="https://exemplo.com/imagem.jpg"></div>
+                <div class="form-group"><label>Descrição:</label><textarea id="pDesc" required></textarea></div>
+                <button type="submit" class="btn-buy">Salvar Produto</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="notification" class="notification"></div>
+    <footer><p>🦅 Loja Oficial do Corinthians - 2026 | Vai Corinthians!</p></footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
